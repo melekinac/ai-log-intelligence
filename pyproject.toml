@@ -1,0 +1,77 @@
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "ai-log-intelligence"
+version = "0.1.0"
+description = "Event-driven log intelligence platform for real-time anomaly detection and AI-powered root cause analysis."
+requires-python = ">=3.12"
+
+dependencies = [
+    "confluent-kafka==2.16.2",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+]
+
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+show_error_codes = true
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+
+markers = [
+    "integration: tests requiring external services",
+]
+
+
+[tool.coverage.run]
+source = ["ai_log_intelligence"]
+branch = true
+
+
+[tool.coverage.report]
+show_missing = true
