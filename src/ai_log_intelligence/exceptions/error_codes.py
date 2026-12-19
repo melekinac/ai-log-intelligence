@@ -24,6 +24,11 @@ class ErrorCode(StrEnum):
         "Incoming payload does not conform to the event schema.",
     )
 
+    PAYLOAD_TOO_LARGE = (
+        "VAL-003",
+        "Incoming payload exceeds the allowed size limit.",
+    )
+
     # Kafka Messaging Errors (KFK)
     KAFKA_CONNECTION_FAILED = (
         "KFK-001",
@@ -33,7 +38,19 @@ class ErrorCode(StrEnum):
         "KFK-002",
         "Failed to deliver a message to Kafka.",
     )
+    KAFKA_CONSUMPTION_FAILED = (
+        "KFK-003",
+        "Failed to consume a message from Kafka.",
+    )
 
+    KAFKA_OFFSET_COMMIT_FAILED = (
+        "KFK-004",
+        "Failed to commit the consumer offset.",
+    )
+    DLQ_PUBLISH_FAILED = (
+        "KFK-005",
+        "Failed to publish a dead-letter event.",
+    )
     # Database Errors (DB)
     DATABASE_CONNECTION_FAILED = (
         "DB-001",

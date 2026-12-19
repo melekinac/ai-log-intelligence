@@ -49,3 +49,26 @@ class Settings(BaseSettings):
         default=10000,
         gt=0,
     )
+
+    kafka_broker_address_family: Literal[
+        "any",
+        "v4",
+        "v6",
+    ] = "any"
+
+    max_log_payload_bytes: int = Field(
+        default=65536,
+        gt=0,
+    )
+
+    kafka_dead_letter_topic: str = Field(
+        default="dead-letter-logs",
+        min_length=1,
+    )
+
+    dlq_store_raw_payload: bool = False
+
+    kafka_processed_topic: str = Field(
+        default="processed-logs",
+        min_length=1,
+    )
