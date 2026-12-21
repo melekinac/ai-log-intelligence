@@ -15,8 +15,13 @@ class KafkaConsumer:
         self,
         settings: Settings,
         client: Consumer | None = None,
+        *,
+        topic: str | None = None,
+        group_id: str | None = None,
     ) -> None:
-        self._topic = settings.kafka_raw_topic
+        self._topic = settings.kafka_raw_topic if topic is None else topic
+
+        self._group_id = settings.kafka_consumer_group if group_id is None else group_id
 
         self._client = (
             client
@@ -25,8 +30,8 @@ class KafkaConsumer:
                 {
                     "bootstrap.servers": settings.kafka_bootstrap_servers,
                     "broker.address.family": settings.kafka_broker_address_family,
-                    "group.id": settings.kafka_consumer_group,
-                    "client.id": f"{settings.app_name}-consumer",
+                    "group.id": self._group_id,
+                    "client.id": f"{settings.app_name}-{self._group_id}-consumer",
                     "enable.auto.commit": False,
                     "enable.auto.offset.store": False,
                     "auto.offset.reset": "earliest",

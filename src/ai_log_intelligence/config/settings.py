@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -70,5 +70,25 @@ class Settings(BaseSettings):
 
     kafka_processed_topic: str = Field(
         default="processed-logs",
+        min_length=1,
+    )
+    postgres_host: str = Field(
+        default="127.0.0.1",
+        min_length=1,
+    )
+
+    postgres_port: int = Field(
+        default=5433,
+        ge=1,
+        le=65535,
+    )
+
+    postgres_db: str = "log_intelligence"
+    postgres_user: str = "log_app"
+
+    postgres_password: SecretStr | None = None
+
+    kafka_storage_consumer_group: str = Field(
+        default="log-storage",
         min_length=1,
     )
