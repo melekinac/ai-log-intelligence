@@ -1,29 +1,31 @@
 services:
-    kafka:
-        image: apache/kafka:4.1.2
-        container_name: log-kafka
-        ports:
-            - "127.0.0.1:9092:9092"
-        restart: unless-stopped
+  kafka:
+    image: apache/kafka:4.1.2
+    container_name: log-kafka
+    ports:
+      - "127.0.0.1:9092:9092"
+    restart: unless-stopped
 
-    postgres:
-        image: postgres:17
-        container_name: log-postgres
-        restart: unless-stopped
-        environment:
-            POSTGRES_DB: ${ALI_POSTGRES_DB:-log_intelligence}
-            POSTGRES_USER: ${ALI_POSTGRES_USER:-log_app}
-            POSTGRES_PASSWORD: ${ALI_POSTGRES_PASSWORD:?Set password in .env}
-        ports:
-            - "127.0.0.1:${ALI_POSTGRES_PORT:-5433}:5432"
-        volumes:
-            - log-postgres-data:/var/lib/postgresql/data
-            - ./infra/postgres/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
-        healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-            interval: 5s
-            timeout: 5s
-            retries: 10
+  postgres:
+    image: postgres:17
+    container_name: log-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ALI_POSTGRES_DB:-log_intelligence}
+      POSTGRES_USER: ${ALI_POSTGRES_USER:-log_app}
+      POSTGRES_PASSWORD: ${ALI_POSTGRES_PASSWORD:?Set password in .env}
+    ports:
+      - "127.0.0.1:${ALI_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - log-postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./infra/postgres/002_anomalies.sql:/docker-entrypoint-initdb.d/002_anomalies.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
-    log-postgres-data:
+  log-postgres-data:

@@ -92,3 +92,19 @@ class Settings(BaseSettings):
         default="log-storage",
         min_length=1,
     )
+
+    ollama_model: str = Field(
+        default="qwen3:1.7b",
+        min_length=1,
+    )
+
+    ollama_port: int = Field(
+        default=11434,
+        ge=1,
+        le=65535,
+    )
+
+    ollama_timeout_seconds: int = Field(
+        default=120,
+        gt=0,
+    )

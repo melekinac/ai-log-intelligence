@@ -18,3 +18,5 @@ htmlcov/
 
 build/
 dist/
+
+artifacts/

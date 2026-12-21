@@ -15,6 +15,8 @@ dependencies = [
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
     "psycopg[binary]>=3.2,<4",
+    "scikit-learn>=1.6,<2",
+    "joblib>=1.4,<2",
 ]
 
 
@@ -76,3 +78,7 @@ branch = true
 
 [tool.coverage.report]
 show_missing = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn", "sklearn.*", "joblib", "joblib.*"]
+ignore_missing_imports = true
